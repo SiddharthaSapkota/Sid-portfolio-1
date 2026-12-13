@@ -1,74 +1,108 @@
-import React from "react";
-import { SiDjango, SiReact, SiMongodb, SiMysql, SiLinux, SiPostman } from "react-icons/si";
-import { FaHtml5, FaJs, FaBootstrap, FaCss3, } from "react-icons/fa";
-import { RiTailwindCssFill } from "react-icons/ri";
-import { motion } from "framer-motion";
 
-export default function Technologies() {
-  // Technology Data (Icon, Color, Duration)
-  const technologies = [
-    {
-      icon: (
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg"
-          style={{ height: "72px", width: "72px" }}
-          alt="Linux"
-        />
-      ),
-      duration: 2,
-    },
-    {
-      icon: (
-        <img
-          src="https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg"
-          style={{ height: "72px", width: "72px" }}
-          alt="Python"
-        />
-      ),
-      duration: 5,
-    },
-    { icon: <FaHtml5 className="text-7xl text-orange-500" />, duration: 6 },
-    { icon: <FaCss3 className="text-7xl text-blue-400" />, duration: 5 },
-    { icon: <SiMysql className="text-7xl text-blue-500" />, duration: 6 },
-    { icon: <FaJs className="text-7xl text-amber-400" />, duration: 5},
-    { icon: <SiPostman className="text-7xl text-orange-500" />, duration: 2 },
-  ];
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  FaShieldAlt,
+  FaDatabase,
+  FaCode,
+  FaTools,
+} from "react-icons/fa";
 
-  // Animation Variants
-  const iconVar = (duration) => ({
-    initial: { y: -10 },
-    animate: {
-      y: [10, -10],
-      transition: {
-        duration: duration,
-        ease: "linear",
-        repeat: Infinity,
-        repeatType: "reverse",
-      },
-    },
-  });
+import skills from "../data/skills";
+
+const icons = {
+  1: FaShieldAlt,
+  2: FaDatabase,
+  3: FaCode,
+  4: FaTools,
+};
+
+function Technologies() {
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section id="skills" className="w-full mb-10 py-10 flex flex-col justify-center items-center">
-      <h1 className="text-center text-4xl font-bold mb-10">Technologies</h1>
-      <motion.div
-        whileInView={{ opacity: 1, x: 0 }}
-        initial={{ opacity: 0, x: -100 }}
-        transition={{ duration: 1.5 }}
-        className="flex flex-wrap items-center justify-center gap-4"
-      >
-        {technologies.map((tech, index) => (
-          <motion.div
-            key={index}
-            variants={iconVar(tech.duration)}
-            initial="initial"
-            animate="animate"
-            className="rounded-2xl border-4 border-green-500 p-4"
-          >
-            {tech.icon}
-          </motion.div>
-        ))}
-      </motion.div>
+    <section id="skills" className="py-12">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+
+        {/* Section heading */}
+        <div className="text-center mb-08">
+          <p className="text-teal-400 text-sm font-semibold uppercase tracking-widest mb-3">
+            My Technical Expertise
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-100">
+            Skills & Technologies
+          </h2>
+
+          <div className="w-12 h-1 bg-teal-400 rounded-full mx-auto mt-4" />
+
+          <p className="text-slate-400 mt-5 max-w-2xl mx-auto leading-relaxed">
+            A combination of professional software testing
+            expertise, technical knowledge and continuous
+            learning.
+          </p>
+        </div>
+
+        {/* Skills categories */}
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {skills.map((group, index) => {
+            const Icon = icons[group.id];
+
+            return (
+              <motion.article
+                key={group.id}
+                initial={{
+                  opacity: 0,
+                  y: reduceMotion ? 0 : 20,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.5,
+                  delay: reduceMotion ? 0 : index * 0.1,
+                }}
+                className="bg-[#111827] border border-slate-800 rounded-xl p-4 sm:p-5 hover:border-teal-400/60 transition-colors"
+              >
+
+                {/* Category icon */}
+                <div className="w-10 h-10 rounded-lg bg-teal-400/10 flex items-center justify-center mb-3">
+                  <Icon className="text-teal-400 text-xl" />
+                </div>
+
+                {/* Category heading */}
+                <h3 className="text-lg font-semibold text-slate-100">
+                  {group.category}
+                </h3>
+
+                <p className="text-sm text-slate-400 mt-2">
+                  {group.level}
+                </p>
+
+                <div className="border-t border-slate-800 my-3" />
+
+                {/* Skill tags */}
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 text-xs rounded-md bg-teal-400/5 border border-teal-400/15 text-teal-300 hover:bg-teal-400/10 hover:border-teal-400/40 transition-colors"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+              </motion.article>
+            );
+          })}
+
+        </div>
+      </div>
     </section>
   );
 }
+
+export default Technologies;

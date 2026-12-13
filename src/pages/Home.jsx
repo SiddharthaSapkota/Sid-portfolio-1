@@ -1,78 +1,233 @@
-import React from "react";
-import Sid from "/siddhartha.png";
-import { motion } from "framer-motion";
-import { Typewriter } from "react-simple-typewriter";
+
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  FaLinkedinIn,
+  FaEnvelope,
+  FaArrowRight,
+  FaMapMarkerAlt,
+  FaTrophy,
+} from "react-icons/fa";
 
 function Home() {
-  const container = (delay) => ({
-    hidden: { x: -100, opacity: 0 },
-    visible: {
-      x: 0,
+  const reduceMotion = useReducedMotion();
+
+  const fadeUp = {
+    hidden: {
       opacity: 1,
+      y: reduceMotion ? 0 : 8,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
       transition: {
-        delay: delay,
-        duration: 0.5,
+        duration: reduceMotion ? 0 : 0.25,
       },
     },
-  });
+  };
+
+  const stagger = {
+    visible: {
+      transition: {
+        staggerChildren:0,
+      },
+    },
+  };
 
   return (
-    <div id="home" className="h-screen w-full flex items-center px-6 lg:px-16">
-      <div className="container mx-auto flex flex-col items-center justify-center text-center lg:flex-row lg:text-left">
-        
-        {/* Left Section - Text */}
-        <div className="w-full lg:w-1/2 flex flex-col justify-center flex-wrap">
-          <motion.h1
-            variants={container(0)}
-            initial="hidden"
-            animate="visible"
-            className="pb-4 text-3xl text-white font-thin tracking-light sm:text-4xl md:text-5xl lg:text-5xl"
-          >
-            <Typewriter
-                words={["Hi, I'm Siddhartha Sapkota 👋"]}
-                loop={1} // 0 means infinite loop
-                cursor
-                cursorStyle="|"
-                typeSpeed={70}
-                deleteSpeed={50}
-                delaySpeed={1500}
-            />
-
-          </motion.h1>
-
-          <motion.span
-            variants={container(0.5)}
-            initial="hidden"
-            animate="visible"
-            className="bg-gradient-to-r from-blue-300 via-cyan-200 to-green-500 bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl tracking-light"
-          >
-            Quality Assurance | Cybersecurity Aspirant
-          </motion.span>
-
-          <motion.p
-            variants={container(1)}
-            initial="hidden"
-            animate="visible"
-            className="my-4 max-w-xl mx-auto lg:mx-0 font-light tracking-tight text-gray-400 text-sm sm:text-base md:text-lg"
-          >
-            I am Siddhartha Sapkota, a Quality Assurance Tester and Cybersecurity enthusiast. I like to learn more about Cybersecurity. I am always eager to learn new technologies and improve my skills.
-          </motion.p>
-        </div>
-
-        {/* Right Section - Image */}
-        <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-          <motion.img
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 1.2 }}
-            src={Sid}
-            alt="Siddhartha Sapkota"
-            className="rounded-lg size-2/3 sm:size-3/5 shadow-lg"
-          />
-        </div>
-        
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-16"
+    >
+      {/* Background decoration */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+      >
+        <div className="absolute top-20 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-[120px]" />
       </div>
-    </div>
+
+      <div className="relative max-w-7xl mx-auto w-full px-6 lg:px-12">
+        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-20 items-center">
+
+          {/* Introduction */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.div
+              variants={fadeUp}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-teal-400/20 bg-teal-400/5 text-teal-300 text-xs sm:text-sm font-medium mb-7"
+            >
+              <span className="w-2 h-2 rounded-full bg-teal-400" />
+              Open to Work & Internship Opportunities
+            </motion.div>
+
+            <motion.p
+              variants={fadeUp}
+              className="text-slate-400 text-lg mb-3"
+            >
+              Kia ora, I am
+            </motion.p>
+
+            <motion.h1
+              variants={fadeUp}
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight"
+            >
+              Siddhartha
+              <br />
+              <span className="bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">
+                Sapkota.
+              </span>
+            </motion.h1>
+
+            <motion.h2
+              variants={fadeUp}
+              className="mt-6 text-xl sm:text-2xl font-medium text-slate-200 leading-relaxed"
+            >
+              Software QA Engineer
+              <span className="text-teal-400"> | </span>
+              National Test Cup Champion
+            </motion.h2>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 max-w-xl text-slate-400 text-base sm:text-lg leading-relaxed"
+            >
+              A quality-focused software professional with
+              over two years of professional experience in software
+              testing, test automation and quality assurance.
+              Currently pursuing a Master of Information
+              Technology in New Zealand.
+            </motion.p>
+
+            <motion.div
+              variants={fadeUp}
+              className="flex items-center gap-2 text-slate-400 mt-5 text-sm"
+            >
+              <FaMapMarkerAlt className="text-teal-400" />
+              Auckland, New Zealand
+            </motion.div>
+
+            {/* Action buttons */}
+            <motion.div
+              variants={fadeUp}
+              className="flex flex-wrap gap-4 mt-8"
+            >
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-3 bg-teal-400 text-slate-950 font-semibold px-6 py-3.5 rounded-lg hover:bg-teal-300 transition-colors"
+              >
+                Explore My Work
+                <FaArrowRight size={14} />
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-3 border border-slate-600 px-6 py-3.5 rounded-lg text-slate-200 hover:border-teal-400 hover:text-teal-400 transition-colors"
+              >
+                Get In Touch
+              </a>
+            </motion.div>
+
+            {/* Social links */}
+            <motion.div
+              variants={fadeUp}
+              className="flex items-center gap-4 mt-8"
+            >
+              <a
+                href="https://www.linkedin.com/in/sidspk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="w-11 h-11 flex items-center justify-center rounded-lg border border-slate-700 text-slate-400 hover:text-teal-400 hover:border-teal-400 transition-colors"
+              >
+                <FaLinkedinIn size={19} />
+              </a>
+
+              <a
+                href="mailto:siddharthasapkota03@gmail.com"
+                aria-label="Send email"
+                className="w-11 h-11 flex items-center justify-center rounded-lg border border-slate-700 text-slate-400 hover:text-teal-400 hover:border-teal-400 transition-colors"
+              >
+                <FaEnvelope size={19} />
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* Profile photograph */}
+          <motion.div
+            initial={{
+              opacity: 1,
+              scale: reduceMotion ? 1 : 0.98,
+            }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25 }}
+            className="relative max-w-sm w-full mx-auto"
+          >
+            <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-teal-400/20 to-blue-500/20 blur-2xl" />
+
+            <div className="relative p-2 rounded-3xl border border-teal-400/30 bg-slate-900/60">
+              <img
+                src="/profile-optimized.webp"
+                alt="Portrait of Siddhartha Sapkota"
+                width="800"
+                height="1067"
+                className="w-full aspect-[4/5] object-cover object-center rounded-2xl"
+                fetchPriority="high"
+                loading="eager"
+              />
+            </div>
+                <a
+                  href="https://wallet.examunit.com/credentials/qagAdK31JY"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Nepal Test Cup 2026 winner certificate"
+                  className="relative sm:absolute sm:-bottom-6 sm:-left-8 mt-4 sm:mt-0 inline-flex w-max items-center gap-3 px-5 py-4 rounded-xl bg-[#111827] border border-slate-600 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition-colors cursor-pointer"
+                >
+                  <FaTrophy className="text-amber-400 text-2xl shrink-0" />
+
+                  <div className="whitespace-nowrap">
+                    <p className="text-xs text-slate-400">
+                      National Champion
+                    </p>
+                    <p className="text-sm font-semibold">
+                      Nepal Test Cup 2026
+                    </p>
+                  </div>
+                </a>
+          </motion.div>
+        </div>
+
+        {/* Career highlights */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-20 pt-8 border-t border-slate-800">
+          {[
+            {
+              value: "2+",
+              label: "Years of QA Experience",
+            },
+            {
+              value: "1ˢᵗ",
+              label: "Nepal Test Cup 2026",
+            },
+            {
+              value: "Global",
+              label: "World Best Tester Finalist",
+            },
+          ].map(({ value, label }) => (
+            <div key={label} className="text-center">
+              <p className="text-3xl font-bold text-teal-400">
+                {value}
+              </p>
+              <p className="text-sm text-slate-400 mt-2">
+                {label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
