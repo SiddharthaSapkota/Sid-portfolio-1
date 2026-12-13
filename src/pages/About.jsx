@@ -1,27 +1,157 @@
-import React from "react";
+
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  FaShieldAlt,
+  FaBug,
+  FaGraduationCap,
+  FaTrophy,
+} from "react-icons/fa";
+
+const highlights = [
+  {
+    icon: FaShieldAlt,
+    title: "Quality Assurance",
+    description: "Ensuring software quality and reliability.",
+  },
+  {
+    icon: FaBug,
+    title: "Exploratory Testing",
+    description: "Uncovering defects beyond expected scenarios.",
+  },
+  {
+    icon: FaGraduationCap,
+    title: "Continuous Learning",
+    description: "Master of Information Technology.",
+  },
+  {
+    icon: FaTrophy,
+    title: "National Champion",
+    description: "NSTQB Test Cup Nepal 2026.",
+  },
+];
 
 function About() {
-  return (
-    <div
-      id="about"
-      className="w-full h-screen flex flex-col justify-center items-center px-4 md:px-8 lg:px-16"
-    >
-      <h1 className="text-center text-3xl md:text-4xl font-bold mb-6 md:mb-10">
-        About Me
-      </h1>
+  const reduceMotion = useReducedMotion();
 
-      <div className="flex flex-wrap max-w-4xl justify-center  sm:px-4">
-        <p className="bg-gradient-to-b from-blue-300 via-cyan-200 to-green-500 bg-clip-text text-transparent text-sm sm:text-base md:text-lg leading-relaxed text-justify break-words">
-          Passionate tech enthusiast with a knack for sharing knowledge and
-          empowering others. Equipped with a solid foundation in BSc.CSIT, I
-          bring a unique blend of skills in HTML, CSS, Python, Linux, and
-          Cybersecurity. I thrive on making complex concepts accessible through
-          engaging teaching methods, fostering an environment where curiosity
-          and learning flourish. With a genuine dedication I aim to lean in tech
-          journey, joining a supportive community along the way.
-        </p>
+  return (
+    <section id="about" className="py-12">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+
+        {/* Section heading */}
+        <div className="text-center mb-14">
+          <p className="text-teal-400 text-sm font-semibold uppercase tracking-widest mb-3">
+            Get to know me
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-100">
+            About Me
+          </h2>
+
+          <div className="w-12 h-1 bg-teal-400 rounded-full mx-auto mt-4" />
+        </div>
+
+        {/* Introduction */}
+        <motion.div
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: reduceMotion ? 0 : 0.6 }}
+          className="max-w-5xl mx-auto space-y-5 text-slate-400 text-base md:text-lg leading-relaxed text-justify"
+        >
+          <p>
+            I am a Software QA Engineer with over two years
+            of professional experience in software quality
+            assurance, functional testing, regression testing,
+            exploratory testing and API testing.
+          </p>
+
+          <p>
+            Throughout my career at{" "}
+            <a
+              href="https://bidhee.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-400 font-medium hover:text-teal-300 hover:underline transition-colors"
+            >
+              Bidhee
+            </a>
+            ,{" "}
+            <a
+              href="https://inspiringlab.com.np/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-400 font-medium hover:text-teal-300 hover:underline transition-colors"
+            >
+              Inspiring Lab
+            </a>
+            {" "}and{" "}
+            <a
+              href="https://nexsewa.com.np/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-400 font-medium hover:text-teal-300 hover:underline transition-colors"
+            >
+              Nex Tech Corp
+            </a>
+            , I have contributed to a diverse range of software
+            products, including enterprise applications, AI-powered
+            platforms and business management systems. I have also
+            gained hands-on exposure to test automation using Playwright.
+          </p>
+
+
+          <p>
+            Currently based in Auckland, New Zealand, I am
+            pursuing a Master of Information Technology at
+            Auckland Institute of Studies, expanding my
+            knowledge of software engineering, cloud computing
+            and emerging technologies.
+          </p>
+
+          <p>
+            As the winner of Nepal's inaugural national Test
+            Cup in 2026 and a World Best Tester Global Finalist,
+            I bring analytical thinking, curiosity, attention
+            to detail and a genuine passion for delivering
+            reliable software.
+          </p>
+        </motion.div>
+
+        {/* Highlight cards */}
+        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+          {highlights.map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <motion.div
+                key={item.title}
+                initial={{
+                  opacity: 0,
+                  y: reduceMotion ? 0 : 20,
+                }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.4,
+                  delay: reduceMotion ? 0 : index * 0.1,
+                }}
+                className="bg-[#111827] border border-slate-800 rounded-xl p-6 hover:border-teal-400/60 transition-colors"
+              >
+                <Icon className="text-teal-400 text-3xl mb-5" />
+
+                <h3 className="text-lg font-semibold text-slate-100 mb-2">
+                  {item.title}
+                </h3>
+
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  {item.description}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 

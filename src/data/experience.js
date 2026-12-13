@@ -1,0 +1,93 @@
+
+const experience = [
+  {
+    id: 1,
+    role: "Mid-Level QA Engineer",
+    company: "Nex Tech Corp (NexSewa)",
+    website: "https://nexsewa.com.np/",
+    location: "Nepal",
+    duration: "July 2026 – August 2026",
+    responsibilities: [
+      "Performed functional, regression and exploratory testing.",
+      "Analysed requirements and prepared test scenarios.",
+      "Identified, documented and verified software defects.",
+      "Contributed to the quality assurance of NepaliBiz.",
+      "Collaborated with developers to improve software quality.",
+    ],
+    skills: [
+      "Manual Testing",
+      "Functional Testing",
+      "Regression Testing",
+      "Defect Management",
+      "Test Design",
+    ],
+  },
+  {
+    id: 2,
+    role: "Associate QA Engineer",
+    company: "Inspiring Lab Pvt. Ltd.",
+    website: "https://inspiringlab.com.np/",
+    location: "Nepal",
+    duration: "July 2025 – May 2026",
+    responsibilities: [
+      "Performed functional, regression and API testing.",
+      "Contributed to the quality assurance of DailySync AI.",
+      "Designed and executed test cases and performed release verification.",
+      "Automated selected DailySync AI workflows using Playwright, including login, registration, leave applications and approvals, and attendance applications and approvals.",
+      "Collaborated with developers and product teams to identify and resolve software defects.",
+    ],
+    skills: [
+      "Manual Testing",
+      "API Testing",
+      "Postman",
+      "Regression Testing",
+      "Playwright",
+      "Test Documentation",
+    ],
+  },
+  {
+    id: 3,
+    role: "QA Engineer",
+    company: "Bidhee Pvt. Ltd.",
+    website: "https://bidhee.com/",
+    location: "Nepal",
+    duration: "May 2024 – July 2025",
+    responsibilities: [
+      "Tested enterprise HRMS, POS, LMS and web applications.",
+      "Designed and executed functional, integration, regression and exploratory tests.",
+      "Prepared test documentation and managed defect reporting and verification.",
+      "Conducted client demonstrations and provided application support.",
+      "Mentored QA interns and contributed to release readiness.",
+    ],
+    skills: [
+      "Functional Testing",
+      "Integration Testing",
+      "Regression Testing",
+      "ClickUp",
+      "Test Documentation",
+      "Mentorship",
+    ],
+  },
+  {
+    id: 4,
+    role: "QA Intern",
+    company: "Bidhee Pvt. Ltd.",
+    website: "https://bidhee.com/",
+    location: "Nepal",
+    duration: "February 2024 – May 2024",
+    responsibilities: [
+      "Executed manual test cases for web applications.",
+      "Identified, documented and reported software defects.",
+      "Assisted with regression testing and test documentation.",
+      "Developed practical knowledge of software testing processes.",
+    ],
+    skills: [
+      "Manual Testing",
+      "Bug Reporting",
+      "Test Execution",
+      "Functional Testing",
+    ],
+  },
+];
+
+export default experience;

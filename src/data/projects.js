@@ -1,45 +1,106 @@
-import hike from "../assets/hiketo.png";
-import iqos from "/iqos.png";
-import teamnepal from "/teamnepal.png";
-import hrms from "/hrms.png";
 const projects = [
-    {
-      id: 1,
-      title: "Hike to High Adventures",
-      description:
-        "Participated in the development and testing of a comprehensive trek website, ensuring smooth functionality and a seamless user experience for adventure seekers. \nCollaborated with designers to create an intuitive and visually appealing interface, enhancing user engagement and satisfaction with the trek website.\nImplemented performance testing to ensure the website's speed and responsiveness, providing users with a fast and efficient browsing experience.",
-      image: hike,
-      techStack: ["UI/UX Testing", "Responsiveness", "Functional Testing"],
-      link: "https://www.hiketohighadventures.com/",
-    },
-    {
-      id: 2,
-      title: "POS System",
-      description:
-        "Contributed to the development and testing of a robust point of sale POS system for IQOS, Himalayan POS,ensuring seamless transaction processing and inventory management. \nExecuted detailed functional testing to verify the accuracy and efficiency of POS features, including sales transactions, payment processing, and receipt generation. \nProvided ongoing support and troubleshooting for the POS system, addressing and resolving issues promptly to maintain operational efficiency for IQOS.",
-      image: iqos,
-      techStack: ["UI/UX Testing", "Function-testing", "Unit-testing", "Integration-testing"],
-      link: "https://demo.bidheepos.com/",
-    },
-    {
-      id: 3,
-      title: "Team Nepal Engineering",
-      description:
-        "Conducted comprehensive testing of the Team Nepal Engineering project, ensuring the platform's functionality, performance, and reliability. \nCollaborated with the development team to identify and resolve critical issues, significantly enhancing the project's stability and user experience. \nImplemented feedback-driven improvements and iterative testing cycles, contributing to the project's successful deployment and ongoing reliability.",
-      image: teamnepal,
-      techStack: ["UI/UX Testing", "Responsiveness", "Functional Testing", "Performance Testing", "Regression Testing"] ,
-      link: "https://teamnepal.com.np/",
-    },
-    {
-      id: 4,
-      title: "HRMS",
-      description:
-        "Played a key role in the development and testing of a comprehensive Human Resource Management System HRMS, ensuring the integration of essential HR functionalities. \nConducted rigorous testing to ensure data integrity and security within the HRMS, protecting sensitive employee information and complying with data protection regulations. \nWorked closely with HR professionals to gather requirements and feedback, contributing to a user-friendly interface and enhanced user experience for HRMS users.",
-      image: hrms,
-      techStack: ["UI/UX Testing", "Responsiveness", "Functional Testing", "Exploratory Testing","Integration Testing", "Regression Testing", "Usability Testing"],
-      link: "https://dev.bidheehrms.com/",
-    },
-  ];
-  
-  export default projects;
-  
+  {
+    id: 1,
+    title: "DailySync AI",
+    company: "Inspiring Lab Pvt. Ltd.",
+    category: "AI-Powered Workforce Management",
+    description:
+      "Contributed to the quality assurance of an AI-powered workforce management platform. Performed functional and regression testing and automated selected workflows using Playwright, including login, registration, leave applications and approvals, and attendance applications and approvals.",
+    image: "/dailysync.png",
+    techStack: [
+      "Manual Testing",
+      "Functional Testing",
+      "Regression Testing",
+      "Playwright",
+      "TypeScript",
+      "Defect Management",
+    ],
+    link: "https://dailysync.ai/",
+  },
+  {
+    id: 2,
+    title: "NepaliBiz",
+    company: "Nex Tech Corp (NexSewa)",
+    category: "Business Platform",
+    description:
+      "Contributed to software quality assurance through manual testing, functional verification, defect identification and reporting. Collaborated with the development team to improve application reliability and user experience.",
+    image: "/nepalibiz.png",
+    techStack: [
+      "Manual Testing",
+      "Functional Testing",
+      "Exploratory Testing",
+      "Defect Reporting",
+    ],
+    link: "https://nepalibiz.com.au/",
+  },
+  {
+    id: 3,
+    title: "Human Resource Management System",
+    company: "Bidhee Pvt. Ltd.",
+    category: "Enterprise HR Management",
+    description:
+      "Performed end-to-end testing of enterprise HRMS applications across multiple client organisations. Validated employee management, attendance, leave and other HR workflows. Collaborated with developers and clients to identify defects, verify fixes and support software releases.",
+    image: "/hrms.png",
+    techStack: [
+      "Functional Testing",
+      "Regression Testing",
+      "Integration Testing",
+      "Exploratory Testing",
+      "UI/UX Testing",
+      "Usability Testing",
+    ],
+    // link: "https://dev.bidheehrms.com/",
+  },
+  {
+    id: 4,
+    title: "IQOS Point of Sale System",
+    company: "Bidhee Pvt. Ltd.",
+    category: "Retail & Point of Sale",
+    description:
+      "Performed functional and integration testing of a point of sale system, validating sales transactions, inventory management, payment processing and receipt generation. Provided application support and assisted with defect resolution.",
+    image: "/iqos.png",
+    techStack: [
+      "Functional Testing",
+      "Integration Testing",
+      "UI/UX Testing",
+      "Defect Reporting",
+      "Application Support",
+    ],
+    // link: "https://demo.bidheepos.com/",
+  },
+  {
+    id: 5,
+    title: "Team Nepal Engineering",
+    company: "Bidhee Pvt. Ltd.",
+    category: "Education & Examination Platform",
+    description:
+      "Conducted software testing of an engineering education and examination platform. Validated application functionality, examination workflows, responsiveness and usability while collaborating with developers to identify and resolve defects.",
+    image: "/teamnepal.png",
+    techStack: [
+      "Functional Testing",
+      "Regression Testing",
+      "Performance Testing",
+      "UI/UX Testing",
+      "Responsiveness",
+    ],
+    link: "https://teamnepal.com.np/",
+  },
+  {
+    id: 6,
+    title: "Hike to High Adventures",
+    company: "Bidhee Pvt. Ltd.",
+    category: "Travel & Tourism",
+    description:
+      "Contributed to the quality assurance of a trekking and travel website. Tested website functionality, responsive layouts, navigation and user experience across different screen sizes, with additional attention to website performance.",
+    image: "/hiketo.png",
+    techStack: [
+      "UI/UX Testing",
+      "Responsiveness",
+      "Functional Testing",
+      "Performance Testing",
+    ],
+    link: "https://www.hiketohighadventures.com/",
+  },
+];
+
+export default projects;
