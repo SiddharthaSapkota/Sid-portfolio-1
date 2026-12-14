@@ -6,6 +6,9 @@ import {
   FaArrowRight,
   FaMapMarkerAlt,
   FaTrophy,
+  FaFilePdf,
+  FaDownload,
+  FaChevronDown,
 } from "react-icons/fa";
 
 function Home() {
@@ -129,6 +132,40 @@ function Home() {
               >
                 Get In Touch
               </a>
+            </motion.div>
+
+            {/* CV Downloads */}
+            <motion.div variants={fadeUp} className="mt-6">
+              <details className="group max-w-xs">
+                <summary
+                  className="inline-flex items-center gap-3 border border-slate-600 px-6 py-3.5 rounded-lg text-slate-200 hover:border-teal-400 hover:text-teal-400 transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                >
+                  <FaFilePdf className="text-teal-400" />
+                  Download CV
+
+                  <FaChevronDown className="text-xs transition-transform group-open:rotate-180" />
+                </summary>
+
+                <div className="mt-3 p-2 rounded-xl bg-[#111827] border border-slate-700 shadow-lg flex flex-col gap-2">
+                  <a
+                    href="/cv/Siddhartha_Sapkota_QA_Internship_CV.pdf"
+                    download
+                    className="flex items-center justify-between gap-4 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-teal-400/5 hover:text-teal-400 transition-colors"
+                  >
+                    Software QA CV
+                    <FaDownload className="text-xs" />
+                  </a>
+
+                  <a
+                    href="/cv/Siddhartha_Sapkota_IT_Support_Internship_CV.pdf"
+                    download
+                    className="flex items-center justify-between gap-4 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-teal-400/5 hover:text-teal-400 transition-colors"
+                  >
+                    IT Support CV
+                    <FaDownload className="text-xs" />
+                  </a>
+                </div>
+              </details>
             </motion.div>
 
             {/* Social links */}
