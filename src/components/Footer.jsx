@@ -9,7 +9,7 @@ import {
   FaPhoneAlt,
 } from "react-icons/fa";
 
-function Footer() {
+function Footer({ onPrivacySettings }) {
   const reduceMotion = useReducedMotion();
 
   const contactDetails = [
@@ -161,8 +161,12 @@ function Footer() {
             All rights reserved.
           </p>
 
-        </div>
+          <button type="button" onClick={onPrivacySettings}
+        className="mt-3 text-xs text-slate-400 hover:text-teal-400 transition-colors cursor-pointer">
+        Privacy Settings
+          </button>
 
+        </div>
       </div>
     </footer>
   );
